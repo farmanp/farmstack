@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Storytelling Studio"
+  short_description: "Explore evidence, edit charts, and build a living data story"
+  default_prompt: "Use $data-storytelling-studio to investigate a question, test competing explanations, and build a sourced story."

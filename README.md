@@ -45,3 +45,21 @@ Keep the main instructions short. Load detailed examples from `references/` as n
 ## Origins
 
 The layout draws on [Anthropic Skills](https://github.com/anthropics/skills) and [OpenAI Skills](https://github.com/openai/skills). The initial snapshot comes from my local agent skills directory. Papercraft 0.7.0 credits xikhar and declares MIT in its metadata. The [upstream license](skills/papercraft/LICENSE) is included.
+
+## Data Storytelling Studio
+
+Start with a question or an existing dataset in Codex or Claude Code. Ask the agent to open the editor for a paired comparison, inspect a chart, or resume a saved story. The editor supports local revisions, source-linked findings, visual alternatives and a reader edition. Its built-in views compare two periods or groups. Other analysis and visualization formats use the host's tools.
+
+For a manual session, run these commands from the repository root with Python 3.9 or newer. Keep story files in a separate workspace.
+
+```sh
+studio="$PWD/skills/data-storytelling-studio/scripts/studio.py"
+mkdir -p "$HOME/studio-stories"
+cd "$HOME/studio-stories"
+python3 "$studio" new transit.json "Which lines got faster?"
+python3 "$studio" open transit.json
+```
+
+Open the printed local URL. Add sources and observations in Evidence, write a finding in Narrative, then add a chart in Visuals. Save before closing. Run the open command again to resume. See the [operating guide](skills/data-storytelling-studio/references/operations.md) for CSV preparation, revisions, review and export.
+
+Run `python3 skills/data-storytelling-studio/scripts/test_studio.py` from the repository root to test validation, persistence and calculations.

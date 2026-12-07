@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Storytelling Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:4vw;color:#182d33;background:#faf9f5;font:16px/1.55 system-ui}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid;padding-bottom:12px}strong,summary{font-weight:650}h1,h2{font-family:Georgia,serif;line-height:1.15;max-width:32ch}h1{font-size:clamp(30px,5vw,54px)}h2{margin-top:32px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4b2ae;border-radius:5px;padding:7px;background:white;max-width:100%}button,summary{cursor:pointer}button:hover,button[aria-pressed=true],#save{background:#145951;color:white}nav{margin:20px 0}textarea,input{width:100%;display:block}textarea{min-height:100px}label{display:block;margin:12px 0}article,details{border-top:1px solid #bdc9c6;margin:20px 0;padding-top:12px}small,footer{color:#46625f}p,td,footer,summary{overflow-wrap:anywhere;white-space:pre-wrap}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #d8dfda}td:first-child,th:first-child{text-align:left}.track{position:relative;height:15px;background:#e6ebe7;margin:6px 0}.mark{position:absolute;height:100%;background:#136b66}.second{background:#ad502e}.axis{position:absolute;border-left:1px solid #243835;height:100%}.plot{margin:20px 0}.num{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#075e60}#status{font-weight:600}button:focus-visible{outline:3px solid #ae532f}@media print{nav,button,#status{display:none}article{break-inside:avoid}}
+</style>
+<header><strong>DATA STORYTELLING STUDIO</strong><span id="status" role="status"></span><button id="save">Save revision</button></header>
+<nav></nav><main></main>
+<script>
+const d=STORY_HERE,token='TOKEN_HERE',main=document.querySelector('main'),statusEl=document.querySelector('#status'),save=document.querySelector('#save')
+const pages=['Story','Data','Atlas','Visuals','Chart Doctor','Narrative','Evidence','Preview']
+let active='Preview',dirty=false,chosen=0,filter='',sort=false
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const get=(g,id)=>d[g].find(x=>x.id===id),fmt=v=>Number(v.toFixed(2)).toLocaleString('en-US'),delta=v=>(v>0?'+':'')+fmt(v)
+function mark(){dirty=true;statusEl.textContent='Unsaved draft'}
+function field(o,k,label,area=false){
+ const l=document.createElement('label'),i=document.createElement(area?'textarea':'input')
+ l.textContent=label;i.value=o[k];i.oninput=()=>{o[k]=i.value;mark()};l.append(i);main.append(l)
+}
+function add(html){main.insertAdjacentHTML('beforeend',html)}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{const bad=main.querySelector(':invalid');if(bad)return bad.reportValidity();fn()};main.append(b)}
+function pick(items,current,fn,label){
+ const s=document.createElement('select');s.setAttribute('aria-label',label)
+ items.forEach(([id,name])=>s.add(new Option(name,id)));s.value=current;s.onchange=()=>fn(s.value);main.append(s)
+}
+function table(e,rows){
+ return '<table><thead><tr><th>Group</th>'+d.labels.map(x=>'<th>'+esc(x)+'</th>').join('')+'<th>Change</th></tr></thead><tbody>'+rows.map(([k,a,b])=>'<tr><td>'+esc(k)+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+delta(b-a)+'</td></tr>').join('')+'</tbody></table>'
+}
+function plot(v){
+ const f=get('findings',v.finding),e=get('evidence',f?.evidence)
+ if(!e)return '<p>Link a finding to evidence first.</p>'
+ const change=v.type==='change',values=e.rows.flatMap(([,a,b])=>change?[b-a]:[a,b])
+ let lo=0,hi=0;for(const n of values){lo=Math.min(lo,n);hi=Math.max(hi,n)}
+ const scale=n=>100*(n-lo)/(hi-lo||1),zero=scale(0)
+ const bar=(n,i)=>'<div class="track"><div class="mark '+(i?'second':'')+'" style="left:'+Math.min(zero,scale(n))+'%;width:'+Math.abs(scale(n)-zero)+'%"></div><div class="axis" style="left:'+zero+'%"></div></div>'
+ return '<h2>'+esc(v.title)+'</h2><small>'+esc(e.unit)+(change?' · '+esc(d.labels[1])+' minus '+esc(d.labels[0]):'')+'</small>'+(v.type==='table'?table(e,e.rows):e.rows.map(([k,a,b])=>'<div class="plot"><div class="num"><strong>'+esc(k)+'</strong><span>'+(change?delta(b-a):esc(d.labels[0])+' '+fmt(a)+' → '+esc(d.labels[1])+' '+fmt(b))+'</span></div>'+(change?bar(b-a,0):bar(a,0)+bar(b,1))+'</div>').join(''))+'<p>'+esc(v.annotation)+'</p><small>Evidence '+esc(e.id)+'</small>'
+}
+function source(s){return /^https?:[/][/]/i.test(s.url)?'<a rel="noreferrer" href="'+esc(s.url)+'">'+esc(s.title)+'</a>':esc(s.title)+' · '+esc(s.url)}
+function inspect(e){
+ const s=get('sources',e.source)
+ return '<details><summary>'+esc(e.id)+' · '+esc(e.unit)+'</summary><p>'+(s?source(s):'Missing source')+'</p><p>'+esc(e.method)+'</p>'+table(e,e.rows)+'<p>Limits — '+esc(e.limits)+'</p></details>'
+}
+function create(group,x){
+ let i=1;while(d[group].some(y=>y.id===group+i))i++
+ d[group].push({id:group+i,...x});mark();show(active)
+}
+function order(group,x){
+ const list=d[group],i=list.indexOf(x)
+ for(const step of [-1,1]){
+ const j=i+step
+ if(j>=0&&j<list.length)button(step<0?'Move earlier':'Move later',()=>{[list[i],list[j]]=[list[j],list[i]];mark();show(active)})
+ }
+}
+let controller;function show(page){
+ controller?.abort();controller=new AbortController()
+ active=page;main.replaceChildren()
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===page))
+ if(page==='Story'){
+ add('<small>'+esc(d.id)+' · Revision '+d.revision+'</small>')
+ for(const k of ['question','audience','next','notes'])field(d,k,({question:'Central question',audience:'Reader and decision',next:'Next test',notes:'Competing angles, decisions and feedback'})[k],k==='notes')
+ field(d.labels,0,'First period');field(d.labels,1,'Second period')
+ }
+ if(page==='Data'){
+ if(!d.evidence.length)return add('<p>Add a source and observations in Evidence.</p>')
+ pick(d.evidence.map((e,i)=>[i,e.unit+' · '+e.id]),chosen,i=>{chosen=+i;show(page)},'Measure')
+ const e=d.evidence[chosen]
+ const input=document.createElement('input');input.placeholder='Filter groups';input.setAttribute('aria-label','Filter groups');input.value=filter;main.append(input)
+ button(sort?'Original order':'Largest change first',()=>{sort=!sort;show(page)})
+ const out=document.createElement('section');main.append(out)
+ function update(){const rows=e.rows.filter(r=>r[0].toLowerCase().includes(filter.toLowerCase()));if(sort)rows.sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]))
+ out.innerHTML='<p>'+rows.length+' groups · '+esc(e.unit)+'</p>'+table(e,rows)+(rows.length?'<p>Unweighted mean change across visible groups '+delta(rows.reduce((s,r)=>s+r[2]-r[1],0)/rows.length)+'</p>':'')}
+ input.oninput=()=>{filter=input.value;update()};update()
+ }
+ if(page==='Atlas')for(const [type,title,why] of [['paired','Compare levels','Keep a common zero. Use when absolute size matters.'],['change','Reveal movement','Center comparisons on zero. Check starting levels before ranking.'],['table','Read exact values','Use for precise lookup. Avoid implying continuity between two dates.']]){
+ add('<h2>'+title+'</h2><p>'+why+'</p>');if(d.views.length){add(plot({...d.views[0],type}));button('Apply to first visual',()=>{d.views[0].type=type;mark();show('Visuals')})}}
+ if(page==='Visuals'){
+ main.addEventListener('input',event=>{if(active!=='Visuals'||event.target.tagName==='SELECT')return
+ const fields=[...main.querySelectorAll('label')],idx=fields.indexOf(event.target.parentElement)
+ if(idx<0)return
+ const view=d.views[Math.floor(idx/2)]
+ if(idx%2)main.querySelectorAll('p')[Math.floor(idx/2)].textContent=view.annotation
+ else main.querySelectorAll('h2')[Math.floor(idx/2)].textContent=view.title
+ },{signal:controller.signal})
+ for(const v of d.views){
+ field(v,'title','Chart title');order('views',v);pick(d.findings.map(f=>[f.id,f.id+' · '+f.claim]),v.finding,id=>{v.finding=id;mark();show(page)},'Finding')
+ pick(['paired','change','table'].map(t=>[t,t]),v.type,t=>{v.type=t;mark();show(page)},'Display')
+ field(v,'annotation','Annotation');add(plot(v))}
+ if(d.findings.length)button('Add visual',()=>create('views',{title:'',annotation:'',type:'paired',finding:d.findings[0].id}))
+ else add('Add a finding in Narrative first.')
+ }
+ if(page==='Chart Doctor'){
+ if(!d.views.length)add('Create a visual first.')
+ for(const v of d.views){const e=get('evidence',get('findings',v.finding).evidence),warnings=[]
+ if(!v.title.trim())warnings.push('Add a chart title.')
+ if(!e.unit.trim())warnings.push('Supply the measure and units.')
+ if(new Set(e.rows.map(r=>r[0])).size!==e.rows.length)warnings.push('Resolve repeated categories.')
+ if(e.rows.length>12)warnings.push('Consider a sortable table for this many groups.')
+ if(!e.rows.length)warnings.push('No observations.')
+ if(d.labels[0]===d.labels[1])warnings.push('Period labels are identical.')
+ add(plot(v)+'<p>'+esc(warnings.join(' ')||'Basic label and category checks passed.')+'</p><p>Compare the headline with the exact values. Are denominators comparable? Does a subgroup reverse the claim?</p>'+inspect(e))
+ button('Edit visuals',()=>show('Visuals'))}}
+ if(page==='Narrative'){
+ field(d,'headline','Headline')
+ for(const f of d.findings){add('<h2>'+esc(f.id)+'</h2>');pick(d.evidence.map(e=>[e.id,e.id+' · '+e.unit]),f.evidence,id=>{f.evidence=id;mark();show(page)},'Supporting evidence');order('findings',f);field(f,'claim','Finding',true);field(f,'alternative','Alternative explanation or uncertainty',true);add(inspect(get('evidence',f.evidence)))}
+ if(d.evidence.length)button('Add finding',()=>create('findings',{claim:'',alternative:'',evidence:d.evidence[0].id}))
+ else add('Add evidence first.')}
+ if(page==='Evidence'){
+ for(const s of d.sources){add('<h2>'+esc(s.id)+'</h2>');field(s,'title','Source');field(s,'url','URL or file reference')}
+ button('Add source',()=>create('sources',{title:'',url:''}))
+ for(const e of d.evidence){
+ add('<h2>'+esc(e.id)+'</h2>');pick(d.sources.map(s=>[s.id,s.title]),e.source,id=>{e.source=id;mark()},'Source')
+ field(e,'unit','Measure and units');field(e,'method','Population, dates, denominator and calculation',true);field(e,'limits','Limitations')
+ const l=document.createElement('label'),t=document.createElement('textarea');l.textContent='One group per line · label, first value, second value';t.value=e.rows.map(r=>[r[0].replaceAll('%','%25').replaceAll(',','%2C'),r[1],r[2]].join(',')).join('\n')
+ t.oninput=()=>{mark();const rows=t.value.split(/\r?\n/).filter(r=>r.trim()).map(r=>r.split(','))
+ const bad=rows.some(r=>r.length!==3||r.some(x=>!x.trim())||!r.slice(1).every(x=>Number.isFinite(+x)))
+ t.setCustomValidity(bad?'Use a label and two numbers per line.':'');if(!bad)e.rows=rows.map(([k,a,b])=>[k.trim().replaceAll('%2C',',').replaceAll('%25','%'),+a,+b]);else t.reportValidity()}
+ l.append(t);main.append(l);add('<small>Supports '+esc(d.findings.filter(f=>f.evidence===e.id).map(f=>f.id).join(', '))+'</small>')}
+ if(d.sources.length)button('Add evidence',()=>create('evidence',{source:d.sources[0].id,method:'',limits:'',unit:'',rows:[]}))}
+ if(page==='Preview'){
+ add('<h1>'+esc(d.headline||d.question)+'</h1>')
+ if(!d.findings.length)add('<p>Start in Story, then add a source in Evidence.</p>')
+ for(const f of d.findings){add('<article><p>'+esc(f.claim)+'</p>'+d.views.filter(v=>v.finding===f.id).map(plot).join('')+'<p>'+esc(f.alternative)+'</p>'+inspect(get('evidence',f.evidence))+'</article>')}
+ add('<footer>'+d.sources.map(source).join(' · ')+'</footer>')}
+}
+if(token)for(const page of pages){const b=document.createElement('button');b.textContent=page;b.onclick=()=>{const bad=main.querySelector(':invalid');if(bad)return bad.reportValidity();show(page)};document.querySelector('nav').append(b)}
+save.hidden=!token
+save.onclick=async()=>{const bad=main.querySelector(':invalid');if(bad)return bad.reportValidity()
+ save.disabled=true
+ try{const body=JSON.stringify(d),r=await fetch('/',{method:'POST',headers:{'X-Studio':token},body}),msg=await r.text();if(!r.ok)throw Error(msg)
+ dirty=body!==JSON.stringify(d);d.revision=+msg;statusEl.textContent=dirty?'Unsaved draft':'Saved revision '+msg+' · Review due'}
+ catch(e){statusEl.textContent=e.message}finally{save.disabled=false}}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+statusEl.textContent=token?'Revision '+d.revision:'Reader edition'
+show(d.findings.length?'Preview':'Story')
+</script></html>
