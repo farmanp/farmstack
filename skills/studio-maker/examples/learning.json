@@ -1,0 +1,93 @@
+{
+  "schema": "1.0",
+  "id": "learning-studio",
+  "version": "1.0",
+  "name": "Learning Studio",
+  "mission": "Build practical understanding through adaptive practice and feedback.",
+  "audience": "Learners applying a skill independently",
+  "objectives": [
+    "Demonstrate transfer to an unfamiliar example."
+  ],
+  "collaboration": [
+    "Invite a prediction or attempt. Diagnose one misconception from the response, offer a small hint and let the learner retry."
+  ],
+  "artifacts": [
+    "exercise",
+    "attempt",
+    "concept",
+    "progress"
+  ],
+  "relationships": [
+    "Link each attempt to its exercise and the concept it tests."
+  ],
+  "instruments": [
+    "Use a worked example after a blocked attempt. Compare reasoning before and after feedback."
+  ],
+  "interaction": [
+    "Reveal hints progressively. Let the learner explain a solution, then vary one constraint."
+  ],
+  "capabilities": [
+    "Use only available material or verified tools."
+  ],
+  "state": [
+    "Preserve the reasoning and unresolved gaps across revisions."
+  ],
+  "knowledge": [
+    "Use learner-provided materials and checked solutions. Distinguish recognition from unaided recall."
+  ],
+  "completion": [
+    "The learner applies the idea unaided and explains why it works on a new case."
+  ],
+  "evaluation": [
+    "A correct guess with faulty reasoning calls for a transfer question before marking mastery."
+  ],
+  "hosts": [
+    "Use local records in Codex or a text checkpoint in chat."
+  ],
+  "views": [
+    {
+      "component": "editor",
+      "binding": "exercise",
+      "purpose": "Review and revise the exercise",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "attempt",
+      "purpose": "Review and revise the attempt",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "concept",
+      "purpose": "Review and revise the concept",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "progress",
+      "purpose": "Review and revise the progress",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    }
+  ]
+}

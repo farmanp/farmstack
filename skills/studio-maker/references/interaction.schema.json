@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "component": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "editor",
+        "collection",
+        "comparison",
+        "text"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "binding": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "enum": [
+          "inspect",
+          "edit"
+        ]
+      },
+      "minItems": 1
+    },
+    "requires": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fallback": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "component",
+    "purpose",
+    "binding",
+    "actions",
+    "requires",
+    "fallback"
+  ],
+  "additionalProperties": false
+}

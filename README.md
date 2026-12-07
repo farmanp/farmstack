@@ -1,10 +1,10 @@
 # farmstack
 
-Farmstack collects Studio skills for Codex and Claude Code. Each Studio combines conversation with working artifacts that evolve as you go.
+A Studio is a reusable environment for a kind of work. Each project gets its own session. You develop artifacts with instruments such as evidence inspectors and comparison tools. A finished report or decision belongs to that session.
 
 | Skill | When I use it |
 | --- | --- |
-| [studio-maker](skills/studio-maker/SKILL.md) | Design a conversational AI Studio and generate its portable starting prompt |
+| [studio-maker](skills/studio-maker/SKILL.md) | Build reusable Studios, launch projects and export portable prompts |
 | [data-storytelling-studio](skills/data-storytelling-studio/SKILL.md) | Investigate evidence, refine charts, and develop a data story for an audience |
 
 ## Try one in a project
@@ -20,11 +20,21 @@ test -d "$project" && mkdir -p "$dest" &&
   cp -R "skills/$skill" "$dest/"
 ```
 
-Start a session in the target project and try “Use $studio-maker to design a Studio for rehearsing a conference talk.” Copies are independent of this checkout.
+Start a session in the target project and try “Use $studio-maker to design an Experimentation Studio for testing changes to products and processes.” Copies are independent of this checkout.
 
 ## Studio Maker
 
-Invoke `$studio-maker` in Codex or `/studio-maker` in Claude Code. Describe your objective to get a short preview and a portable starting prompt. Refine the design in conversation or paste the prompt into a fresh chat to launch the Studio.
+Invoke `$studio-maker` with an objective. For example, “Build an Experimentation Studio. Use it first to test whether a shorter signup form improves completion.” Codex designs the experience and writes a definition. Local Python validates it and produces a skill, definition and portable ChatGPT prompt. Copy prompt.md into a new chat to start without local storage.
+
+From this checkout run the multi-project demo and tests with Python 3.9+.
+
+```sh
+M="$PWD/skills/studio-maker"
+python3 "$M/scripts/demo.py"
+python3 "$M/scripts/test_studio.py"
+```
+
+The demo builds Experimentation Studio once and runs three independent synthetic projects. Inspect signup.json, build-time.json and interviews.json beside the package. See the [session commands and limitations](skills/studio-maker/references/operations.md), [reference definitions](skills/studio-maker/examples) and [evaluation plan](skills/studio-maker/references/evaluation.md). Experimentation, Research, Learning and Data Storytelling are buildable definitions inside Maker. The existing Data Storytelling skill remains independently usable.
 
 ## Add a Studio
 

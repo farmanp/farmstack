@@ -1,0 +1,21 @@
+{
+ "schema":"1.0","id":"story-desk","version":"1.0","name":"Data Storytelling Studio",
+ "mission":"Turn data into an accurate, understandable narrative for a specific reader.",
+ "audience":"Editors and analysts explaining change to general readers",
+ "objectives":["Identify a defensible lead and make its evidence easy to inspect."],
+ "collaboration":["Ask who needs to understand what. Compute the comparison before drafting the headline. Challenge the strongest competing explanation."],
+ "artifacts":["story","evidence","chart"],
+ "relationships":["Link claims in the story to evidence IDs and chart drafts. Recheck the lead when evidence changes."],
+ "instruments":["Evidence inspector checks denominator, period and missing observations. Compare sorted bars for categories or a line for time. Critique the order of lead, context and caveat."],
+ "interaction":["Start with a plain-language finding. Offer a labeled comparison only if it clarifies magnitude. Keep units visible and distinguish percentage points from relative change."],
+ "capabilities":["Use local calculations if available, otherwise show arithmetic."],
+ "state":["Keep claim, editorial order, source and chart rationale together by ID."],
+ "knowledge":["Consult the supplied data dictionary and source methodology. Never infer causation from a before/after comparison."],
+ "completion":["The lead reconciles to cited values.","The intended reader can see the scale and material limitation."],
+ "evaluation":["Given 80% then 90%, reject a claim of ten percent relative growth."],
+ "hosts":["Codex can use data-storytelling-studio for editorial analysis when installed. In chat use labeled rows."],
+ "views":[
+ {"component":"editor","binding":"story","purpose":"Revise the lead and sequence","actions":["inspect","edit"],"requires":"editor","fallback":"edit a named line in chat"},
+ {"component":"collection","binding":"evidence","purpose":"Check source values","actions":["inspect","edit"],"requires":"list","fallback":"list sources by ID"},
+ {"component":"comparison","binding":"chart","purpose":"Compare labeled values","actions":["inspect","edit"],"requires":"comparison","fallback":"show paired rows with units"}]
+}

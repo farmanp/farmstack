@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "edit"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "base": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "view": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "minItems": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "status": {
+          "type": "string",
+          "pattern": "\\S",
+          "enum": [
+            "working",
+            "evidence",
+            "final"
+          ]
+        }
+      },
+      "required": [
+        "content",
+        "links",
+        "sources",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "action",
+    "id",
+    "base",
+    "view",
+    "snapshot"
+  ],
+  "additionalProperties": false
+}

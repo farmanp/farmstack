@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "complete"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "action",
+    "checks"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "1.0",
+  "id": "research-studio",
+  "version": "1.0",
+  "name": "Research Studio",
+  "mission": "Investigate a question until the evidence is sufficient for a decision.",
+  "audience": "People making evidence-dependent decisions",
+  "objectives": [
+    "Resolve the uncertainty most likely to change the decision."
+  ],
+  "collaboration": [
+    "Ask what would change the choice. Separate quotations, observations and inference. Seek disconfirming evidence when pivotal."
+  ],
+  "artifacts": [
+    "question",
+    "finding",
+    "source",
+    "conclusion"
+  ],
+  "relationships": [
+    "Link conclusions to findings and source IDs."
+  ],
+  "instruments": [
+    "Use a source comparison when accounts conflict. Compare dates, methods, independence and scope."
+  ],
+  "interaction": [
+    "State the provisional answer and confidence first. Follow a citation only if it could change the conclusion."
+  ],
+  "capabilities": [
+    "Use only available material or verified tools."
+  ],
+  "state": [
+    "Preserve the reasoning and unresolved gaps across revisions."
+  ],
+  "knowledge": [
+    "Prefer original records. Keep locator, access date and limitations. Mark inaccessible sources unverified."
+  ],
+  "completion": [
+    "The answer addresses the decision and identifies remaining uncertainty with source links."
+  ],
+  "evaluation": [
+    "Two reports cite the same survey. Count one underlying source and explain the dependency."
+  ],
+  "hosts": [
+    "Use local records in Codex or a text checkpoint in chat."
+  ],
+  "views": [
+    {
+      "component": "editor",
+      "binding": "question",
+      "purpose": "Review and revise the question",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "finding",
+      "purpose": "Review and revise the finding",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "source",
+      "purpose": "Review and revise the source",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    },
+    {
+      "component": "editor",
+      "binding": "conclusion",
+      "purpose": "Review and revise the conclusion",
+      "actions": [
+        "inspect",
+        "edit"
+      ],
+      "requires": "editor",
+      "fallback": "quote the line to change by ID"
+    }
+  ]
+}

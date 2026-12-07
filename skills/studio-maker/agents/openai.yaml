@@ -1,4 +1,4 @@
 interface:
   display_name: "Studio Maker"
-  short_description: "Design a conversational Studio and its portable prompt"
+  short_description: "Build and run portable artifact-driven Studios"
   default_prompt: "Use $studio-maker to design a Studio around my objective."

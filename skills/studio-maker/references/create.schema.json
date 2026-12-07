@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "create"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "minItems": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "status": {
+          "type": "string",
+          "pattern": "\\S",
+          "enum": [
+            "working",
+            "evidence",
+            "final"
+          ]
+        }
+      },
+      "required": [
+        "content",
+        "links",
+        "sources",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "action",
+    "id",
+    "kind",
+    "purpose",
+    "snapshot"
+  ],
+  "additionalProperties": false
+}

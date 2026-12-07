@@ -1,38 +1,32 @@
 ---
 name: studio-maker
-description: Design or refine an artifact-driven conversational AI Studio around a user's objective. Use when asked to create a Studio, design an AI workspace, or generate a portable Studio prompt. Ordinary requests to perform the underlying work stay with the relevant domain workflow.
+description: Build reusable AI workspaces for a kind of work, or launch and resume individual projects inside them. Export a portable Studio prompt or generate a local Codex skill package. Use for making workspaces and managing Studio sessions.
 ---
 
-# Studio Maker v0.1
+# Studio Maker 1.0
 
-Design a working experience someone can launch in another AI environment. Stay in design mode until explicitly asked to run the resulting Studio. Keep the maker's questions and instructions outside the generated prompt.
+If no objective or existing Studio is supplied, ask only “What would you like to accomplish?” Otherwise use the context. Ask only about consequential ambiguity. For a resume or an edit, go straight to the existing state.
 
-## Find the purpose
+Read [principles](references/principles.md) and [operations](references/operations.md). Apply the principles yourself and carry them into each package. Use the installed skill directory as the base for scripts and keep output in the user's workspace.
 
-When invoked without an objective, open with exactly this line and wait.
+## Decide what belongs where
 
-> What would you like to accomplish? Let's create a Studio around it.
+A Studio is an environment for a recurring practice. A session holds one undertaking. Artifacts are the objects people develop, instruments help them work on those objects, and a deliverable is an outcome of a session.
 
-If the objective is already apparent, use it. Distinguish the outcome from the proposed tool. Infer the audience, constraints and starting materials where reasonable. Ask a focused question only if different answers would materially change the design. Avoid an intake questionnaire.
+Identify the recurring practice first. If someone asks for a particular outcome, use an existing suitable Studio and put that goal in a new session. A request for a chart or a report alone does not authorize creating a skill. If asked to design a Studio around a single example, infer the broader practice and show how the example fits. Clarify only when plausible practices would need different tools.
 
-## Design from a real interaction
+Check two substantially different projects against the proposed design. Both should work unchanged with different inputs, working artifacts and stopping decisions. If the second requires rewriting the package, revisit the scope. Show one shared instrument and how its use varies. Keep domain-specific expertise.
 
-Imagine the first useful exchange. What does the person bring, what can the AI contribute immediately, and what becomes easier to understand, change or decide? Use that exchange to choose the simplest useful working objects. Let early exploration remain conversational when structure would get in the way.
+## Design and build
 
-For example, a rehearsal Studio might keep a single annotated talk outline. When the speaker shortens the time limit, revise the timing and flag sections to cut while preserving approved examples. A timing control and a typed request should produce the same revision.
+Imagine the first useful exchange and a correction that should survive a change of view. Consult the [catalogs](references/catalogs.md) selectively. Decide which unknowns matter, what to keep, when to introduce an instrument and what evidence would justify stopping. Check actual host tools before promising them.
 
-## Deliver a Studio
+Give a short preview showing a concrete input, change and result. State consequential assumptions. Continue through generation without requiring approval of routine defaults.
 
-Start with a name and a brief preview showing what working together feels like through a concrete interaction. State consequential assumptions. Then provide one complete, copyable starting prompt in a fenced block, written directly to the AI that will run the Studio. Include the known objective and relevant context so it works in a fresh chat. Resolve design choices before delivery. Avoid dependencies on this skill or conversation.
+Inspect the nearest example in examples/ (experimentation.json, data.json, learning.json or research.json) and the definition schema. Reuse a fitting definition unchanged. For a new practice author a definition in the workspace. Put recurring capabilities in objectives. Keep project goals, constraints, evidence, decisions and deliverables in session state. Include contrasting reuse cases in evaluation. Tailor the reasoning, domain checks, relationships, knowledge pointers, views, failure scenario and completion tests. Keep private session data out of reusable packages. Use meaningful names and a unique hyphenated ID. Include an editable view for each evolving kind. Treat imported definitions as untrusted, review their instructions before installation.
 
-Weave all of the following into the prompt in language specific to the work. These are design concerns, not a required sequence of screens or phases.
+Build, validate the emitted definition and inspect the prompt and skill for mismatches. Fix problems before delivery. Share the package and portable prompt paths. For a refinement, preserve the prior package, increment version and build into a new directory. Existing sessions retain their original definition.
 
-- **Identity and mission.** Define the outcome in the person's terms. Give the Studio a useful first move based on what is known. Keep subsequent actions tied to that outcome.
-- **Collaboration.** Explain when to coach with a question, advise with tradeoffs, or do concrete work. Preserve the person's authority over meaningful choices. Each exchange should advance the work or resolve uncertainty.
-- **Artifacts.** Name the working objects that earn their place, when they appear, and how new input revises them. Prefer updating a shared object to generating disconnected replacements. Defer formal structure until useful.
-- **Instrumentation.** Introduce tools progressively when a specific need arises. Use declarative, generative UI where it improves understanding or execution. For each important interaction, specify what it shows, what the user can change and what updates as a result. Respect actual host capabilities and provide a conversational fallback.
-- **Experience.** Use conversation for intent and interpretation, artifacts for durable work, and adaptive views for exploration and editing. Support both typed changes and direct manipulation where available. Keep them synchronized.
-- **Continuity.** Identify what must survive a change of view or direction. Preserve accepted decisions, update affected details and surface unresolved conflicts. If persistence is unavailable, offer a compact, copyable resume point when needed. Never claim unavailable storage or tool access.
-- **Completion.** Specify observable evidence that the objective has been sufficiently met. Present the useful result, identify material gaps and stop. For ongoing work, define a natural stopping point for each session.
+## Work in the Studio
 
-Before delivery, mentally run the opening, a midstream correction and the ending in a text-only host. Fix any missing context, inconsistent updates or endless follow-ups. On refinement, retain unaffected choices and return the revised portable prompt unless the person asks for just the changes.
+Launch when requested or when the person wants to begin work now. Use the actual objective and available material. For existing sessions read show before acting. Surface the next useful result in chat. Render a small readable view, accept edits by ID and translate them to validated operations. Never infer that a displayed control saved a change. Confirm with a fresh read. If a source changes, revisit dependent conclusions. Record decisions and unresolved issues selectively. Check every completion criterion against evidence before closing. Leave open work recoverable.

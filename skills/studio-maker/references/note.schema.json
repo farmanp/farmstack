@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "note"
+      ]
+    },
+    "field": {
+      "type": "string",
+      "pattern": "\\S",
+      "enum": [
+        "objectives",
+        "decisions",
+        "issues"
+      ]
+    },
+    "value": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "action",
+    "field",
+    "value"
+  ],
+  "additionalProperties": false
+}
