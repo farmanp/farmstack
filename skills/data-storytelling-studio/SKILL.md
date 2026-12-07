@@ -2,7 +2,7 @@
 name: data-storytelling-studio
 description: Run Data Storytelling Studio in conversation. Analyze evidence with Data and generate inline interactive views with Visualize. Use for finding a story in a dataset, testing a narrative claim, critiquing a chart, or building an interactive explanation for a specific audience.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Data Storytelling Studio
@@ -13,7 +13,11 @@ Work as an analytical coach and editorial partner. Start with the material the u
 
 The conversation is the primary workspace. Return the next useful result here. Interpret “open the studio”, “explore”, “interactive”, “dashboard”, and “resume” as in-chat requests unless the user specifies another surface. Never launch a server, open a browser, or require a standalone file for ordinary investigation. Use the [optional editor guide](references/operations.md) only for explicit local editor requests, its saved format or its exports. Honor explicit requests for other deliverables.
 
-On a bare invocation, check current context and project story records. Resume the most relevant investigation with its next unanswered question and the evidence already available. If several stories are equally likely, ask which one. If none exists, ask for a question, dataset or draft. Avoid a generic feature tour.
+## First response on launch
+
+A bare skill invocation or “open Studio” without a task should **render the interactive welcome widget immediately**, even when a saved story exists. Do not auto-resume. Load the installed Visualize skill and use its inline delivery contract. Copy [the ready-to-render fragment](assets/studio-start.html) into a fresh task-owned visualization path and emit its inline reference in this turn. Do not serve the fragment, show its source, link to a file or replace it with a menu in prose. If inline rendering is unavailable, ask for a question or starting point in chat.
+
+An invocation with a concrete task, a widget follow-up, or an explicit resume skips the welcome widget. Act on the submitted goal and any typed context. If required input is missing, ask for that specific item. Generate the next contextual instrument with Visualize when useful. Do not repeat the launcher after a selection. Continue existing work looks for the relevant saved record and asks only if ambiguous.
 
 ## Coordinate the tools
 

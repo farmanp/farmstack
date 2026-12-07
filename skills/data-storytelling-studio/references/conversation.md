@@ -33,7 +33,7 @@ A changed source invalidates dependent numbers, visual inputs and narrative clai
 
 ## Regression scenarios
 
-- “Open Studio” with one saved investigation resumes in chat without a port, link or editor.
+- “Open Studio” shows the inline question field and eight actions even with a saved investigation. “Continue existing work” resumes it in chat without a port, link or editor.
 - “Show the same flights under the earlier schedule” holds observed flight records fixed, labels the simulated benchmark and shows the matched count. A route switch updates every dependent figure.
 - “Only include mornings” recomputes the sample from source records if the stored aggregates lack departure times. Never relabel a full-day result.
 - “Rewrite the headline” preserves the evidence and updates the saved wording without generating unnecessary controls.

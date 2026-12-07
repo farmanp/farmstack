@@ -1,0 +1,22 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const p=await browser.newPage({viewport:{width:360,height:800}})
+ await p.setContent(require('fs').readFileSync(__dirname+'/../assets/studio-start.html','utf8'))
+ await p.evaluate(()=>window.openai={calls:[],sendFollowUpMessage(x){this.calls.push(x)}})
+ await p.locator('form button').click()
+ assert.equal(await p.evaluate(()=>window.openai.calls.length),0)
+ await p.locator('textarea').first().fill('Compare flights')
+ await p.locator('form button').click()
+ for(const b of await p.locator('.choices button').all())await b.click()
+ const calls=await p.evaluate(()=>window.openai.calls)
+ assert.equal(new Set(calls.map(c=>c.prompt)).size,9)
+ assert(calls.every(c=>c.prompt.includes('Compare flights')))
+ await p.evaluate(()=>delete window.openai)
+ await p.locator('form button').click()
+ assert(await p.locator('[readonly]').isVisible())
+ console.log('Passed nine actions, empty input and fallback')
+}finally{await browser.close()}
+})()

@@ -1,0 +1,61 @@
+<section id="story-start">
+<style>
+#story-start{display:grid;gap:var(--font-size-base)}
+#story-start .intro,#story-start .choice{display:grid;gap:calc(var(--font-size-base)*.25)}
+#story-start .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:calc(var(--font-size-base)*.6)}
+#story-start .choice{text-align:left;white-space:normal;width:100%}
+#story-start .choice strong{font-weight:500}
+#story-start .choice .text-small{opacity:.86}
+#story-start [hidden]{display:none}
+</style>
+<div class="intro"><h2><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> Data Storytelling Studio</h2>
+<p class="text-muted">Find a question, test the evidence, and tell the story.</p></div>
+<form class="card">
+<label class="form-label">What would you like to find out or communicate?
+<textarea rows="3" class="form-control" placeholder="For example, are airlines getting faster or allowing more time?"></textarea></label>
+<button type="submit" class="btn btn-primary btn-block">Start exploring <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+<div role="status" aria-live="polite"></div>
+<label hidden class="form-label">Paste this request into chat<textarea readonly rows="4" class="form-control"></textarea></label>
+</form>
+<div class="intro"><div class="text-small text-muted">Or choose a starting point</div>
+<div class="choices"></div></div>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('story-start'),form=root.querySelector('form'),input=form.querySelector('textarea'),status=form.querySelector('[role=status]'),copy=form.querySelector('[readonly]'),submit=form.querySelector('button')
+const choices=[
+['lightbulb','Discover a story','Find surprising questions in public data.','Find three surprising, testable stories in accessible public datasets. Show the evidence sources and let me choose one.'],
+['search','Explore a dataset','Look for patterns, gaps and outliers.','Explore my dataset. Use available data or ask me to attach it, then show an inline explorer.'],
+['flask-conical','Test a hypothesis','Compare a hunch with rival explanations.','Help me test a hypothesis against a credible alternative.'],
+['chart-column','Choose a chart','Match a visual to the reader’s decision.','Build an interactive chart finder starting with what the audience needs to understand.'],
+['pencil-ruler','Improve a chart','Diagnose a chart and compare revisions.','Review my chart and show a corrected alternative. Ask for the chart if missing.'],
+['list-checks','Check the evidence','Trace a claim to its sources and assumptions.','Audit the evidence for a claim and show which assumptions could change the conclusion.'],
+['pen-line','Compose a story','Turn findings into a narrative with visuals.','Develop an editorial draft from my findings with inline visuals.'],
+['folder-open','Continue existing work','Resume a saved story from its last question.','Resume my most relevant saved story in chat. If several are plausible let me choose.']]
+let busy=false
+async function send(action,title){
+ if(busy)return
+ const value=input.value.trim()
+ copy.parentElement.hidden=true
+ if(!action&&!value){status.textContent='Enter a question or choose a starting point.';input.focus();return}
+ const prompt=['Use $data-storytelling-studio in this conversation.',action,value].filter(Boolean).join(' ')
+ busy=true;root.querySelectorAll('button').forEach(b=>b.disabled=true)
+ status.textContent='Opening your request…'
+ try{
+ if(typeof window.openai?.sendFollowUpMessage!=='function')throw Error()
+ await window.openai.sendFollowUpMessage({prompt,title})
+ status.textContent=''
+ }catch{
+ status.textContent='If the request didn’t appear in chat, copy it below.'
+ copy.value=prompt;copy.parentElement.hidden=false;copy.select()
+ }finally{busy=false;root.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+form.onsubmit=e=>{e.preventDefault();send('','Start exploring')}
+for(const [icon,name,detail,action] of choices){
+ const b=document.createElement('button');b.type='button';b.className='btn'
+ b.innerHTML='<span class="choice"><i data-lucide="'+icon+'" aria-hidden="true"></i><strong>'+name+'</strong><span class="text-small">'+detail+'</span></span>'
+ b.onclick=()=>send(action,name);root.querySelector('.choices').append(b)
+}
+window.lucide?.createIcons()
+})()
+</script>

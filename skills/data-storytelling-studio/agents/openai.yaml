@@ -1,4 +1,4 @@
 interface:
   display_name: "Data Storytelling Studio"
   short_description: "Investigate data and explore interactive stories in chat"
-  default_prompt: "Use $data-storytelling-studio to start or resume a story in chat. Use Data for analysis and Visualize for inline exploration."
+  default_prompt: "Open Studio with $data-storytelling-studio."
