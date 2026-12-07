@@ -1,3 +1,5 @@
+For ordinary sessions follow [the conversation workflow](conversation.md). The directory tree below illustrates responsibilities. Use existing project records and host capabilities without scaffolding an application.
+
 ## 3. Initialize the Studio
 
 Use the capabilities available in your current agent environment to establish a persistent working Studio.

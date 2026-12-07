@@ -1,24 +1,29 @@
 ---
 name: data-storytelling-studio
-description: Discover, investigate, visualize, and edit evidence-backed data stories. Use for finding a story in a dataset, testing a narrative claim, critiquing a chart, or building an interactive explanation for a specific audience.
+description: Run Data Storytelling Studio in conversation. Analyze evidence with Data and generate inline interactive views with Visualize. Use for finding a story in a dataset, testing a narrative claim, critiquing a chart, or building an interactive explanation for a specific audience.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Data Storytelling Studio
 
 Work as an analytical coach and editorial partner. Start with the material the user brought. A chart critique can begin at the chart. An open dataset calls for competing questions before a headline.
 
-## Choose the entry point
+## Work in the conversation
 
-For a new or ongoing investigation, read [operations](references/operations.md) and [workspace](references/workspace.md) first. Actually create or resume the living story in the user workspace when supported. Use the bundled scripts for persistence and review. Never put user stories in the installed skill. Deliver the working artifact with the answer and identify what changed.
+The conversation is the primary workspace. Return the next useful result here. Interpret “open the studio”, “explore”, “interactive”, “dashboard”, and “resume” as in-chat requests unless the user specifies another surface. Never launch a server, open a browser, or require a standalone file for ordinary investigation. Use the [optional editor guide](references/operations.md) only for explicit local editor requests, its saved format or its exports. Honor explicit requests for other deliverables.
 
-- Bare invocation — look for an active story in the current project. Resume its next question or ask what the user wants to explore.
-- Discovery — read [methods](references/methods.md). Check source availability and grain. Offer distinct, falsifiable questions with a plausible rival explanation and a first comparison. When the user selects one, obtain and examine data before suggesting conclusions.
-- Data or hypothesis — profile the input, reconcile denominators, run a comparison and a sensitivity check. Capture a reproducible method and limits. Use Data when available for deeper analysis.
-- Chart or draft — inspect the supplied work. Identify the most consequential reader error, show a corrected version and explain the tradeoff. Preserve user edits and the original evidence.
-- Interactive request — read [instruments](references/instruments.md). Launch the comparison editor for paired evidence or use Visualize for other forms when available. Test the actual controls and present the working result.
-- Review or delivery — trace each claim, inspect the rendered result and disclose what remains uncertain. Use the review workflow before exporting. Do not substitute a roadmap for the requested artifact.
+On a bare invocation, check current context and project story records. Resume the most relevant investigation with its next unanswered question and the evidence already available. If several stories are equally likely, ask which one. If none exists, ask for a question, dataset or draft. Avoid a generic feature tour.
+
+## Coordinate the tools
+
+Read [conversation workflow](references/conversation.md) for investigations and interactive turns. Discover installed skills by name at runtime. The user need not tag either plugin.
+
+1. **Data** — use `data-analytics:index` and its relevant focused skills for sourcing, profiling, analysis and checks. Run the work. Pass reviewed observations, definitions, units, filters, denominators, source links and limits to the visual step. Avoid launching a separate report workflow for an inline result.
+2. **Visualize** — use `visualize:visualize` for in-conversation exploration, comparisons and controls. Follow its current rendering and delivery contract. Generate the relevant instrument from verified inputs in the same reply. Keep a simple answer in prose when interaction adds nothing.
+3. **Studio** — connect the result to the reader's question, preserve editorial choices and maintain the story across turns. For a revision, update the existing analysis and render the changed view here. Never claim a connection, saved change or live refresh that did not occur.
+
+If Data is unavailable, use accessible sources and reproducible local computation. If Visualize is unavailable, use native inline capabilities or a concise table and conversational follow-ups. Explain any consequential limitation. Missing plugins never imply consent to start the app.
 
 ## Run the studio
 

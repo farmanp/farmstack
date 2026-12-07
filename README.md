@@ -48,7 +48,13 @@ The layout draws on [Anthropic Skills](https://github.com/anthropics/skills) and
 
 ## Data Storytelling Studio
 
-Start with a question or an existing dataset in Codex or Claude Code. Ask the agent to open the editor for a paired comparison, inspect a chart, or resume a saved story. The editor supports local revisions, source-linked findings, visual alternatives and a reader edition. Its built-in views compare two periods or groups. Other analysis and visualization formats use the host's tools.
+Invoke `$data-storytelling-studio` in Codex or `/data-storytelling-studio` in Claude Code. Start with a question or dataset. The skill works in conversation, using Data for analysis and Visualize for inline interactions where installed. Without those plugins it uses available analysis tools and native chat output.
+
+Try “Resume the airline investigation and let me compare routes here.” Then ask “What changes if we use the old schedule?” The skill reuses the evidence and returns an updated comparison in chat.
+
+### Optional standalone editor
+
+Ask explicitly for the local editor to use it. The editor supports local revisions, source-linked findings, visual alternatives and a reader edition. Its built-in views compare two periods or groups. Other analysis and visualization formats use the host's tools.
 
 For a manual session, run these commands from the repository root with Python 3.9 or newer. Keep story files in a separate workspace.
 
