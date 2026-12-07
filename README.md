@@ -44,4 +44,4 @@ Keep the main instructions short. Load detailed examples from `references/` as n
 
 ## Origins
 
-The layout draws on [Anthropic Skills](https://github.com/anthropics/skills) and [OpenAI Skills](https://github.com/openai/skills). The initial snapshot comes from my local agent skills directory. Papercraft 0.7.0 credits xikhar and declares MIT in its metadata. The local copy lacks a standalone license file. Recover the original copyright and license notice before redistribution.
+The layout draws on [Anthropic Skills](https://github.com/anthropics/skills) and [OpenAI Skills](https://github.com/openai/skills). The initial snapshot comes from my local agent skills directory. Papercraft 0.7.0 credits xikhar and declares MIT in its metadata. The [upstream license](skills/papercraft/LICENSE) is included.
