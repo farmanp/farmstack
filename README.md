@@ -4,6 +4,7 @@ My working collection of agent skills for Codex and Claude Code.
 
 | Skill | When I use it |
 | --- | --- |
+| [data-storytelling-studio](skills/data-storytelling-studio/SKILL.md) | Investigate evidence, refine charts, and develop a data story for an audience |
 | [system-analyzer](skills/system-analyzer/SKILL.md) | Map an unfamiliar system and identify gaps |
 | [arch-doc](skills/arch-doc/SKILL.md) | Document architecture from a codebase |
 | [spec-writer](skills/spec-writer/SKILL.md) | Turn a feature idea into a PRD |
