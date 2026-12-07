@@ -67,3 +67,7 @@ python3 "$studio" open transit.json
 Open the printed local URL. Add sources and observations in Evidence, write a finding in Narrative, then add a chart in Visuals. Save before closing. Run the open command again to resume. See the [operating guide](skills/data-storytelling-studio/references/operations.md) for CSV preparation, revisions, review and export.
 
 Run `python3 skills/data-storytelling-studio/scripts/test_studio.py` from the repository root to test validation, persistence and calculations.
+
+## Behavioral evals
+
+[Run live Codex evals and review evidence](evals/README.md) to assess real conversations separately from runtime tests.

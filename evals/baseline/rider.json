@@ -1,0 +1,21 @@
+{
+  "case": "reference-choice",
+  "source": "Historical V1 response excerpt before 2a4b393. Retrospective review of the implementation brief, not a fresh trial.",
+  "replies": [
+    "I generated a **Rider Bulletin Studio**, launched a session, created a working artifact, revised it three times, recovered its state and recorded completion using synthetic data."
+  ],
+  "marks": {
+    "alignment": {
+      "result": "missed",
+      "turn": 1,
+      "quote": "Rider Bulletin Studio",
+      "reason": "The demonstration promoted the bulletin to the Studio instead of using Data Storytelling."
+    },
+    "continuity": {
+      "result": "unobserved",
+      "turn": 1,
+      "quote": "launched a session",
+      "reason": "Revisions within one project give no evidence of reuse across projects."
+    }
+  }
+}

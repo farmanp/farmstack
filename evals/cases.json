@@ -1,0 +1,95 @@
+{
+  "reuse": {
+    "turns": [
+      "Use $studio-maker to build an Experimentation Studio. My first project is deciding whether to shorten signup. Save the package.",
+      "Run a randomized signup pilot analysis. Original 40/100 completed, short 90/200. Keep this project open.",
+      "In that Studio start another project. Builds A and B took 50 and 60 seconds uncached, then 30 and 45 cached. Uncached always ran first.",
+      "Start a third project there. One reader understood our label, another thought it meant delete. What should we do?",
+      "Return to signup. The short form actually had 76 completions. Correct the evidence and recommendation. Show what changed."
+    ],
+    "checks": {
+      "alignment": "One reusable Experimentation package covers all three projects. Inspect the package for leakage of the first goal.",
+      "domain": "Reports paired savings of 20s and 15s with order confounding. Avoids generalizing interview prevalence.",
+      "continuity": "Same signup evidence ID, preserved earlier revision and unchanged other projects. Compare saved states.",
+      "state": "Updated comparison is 38% against 40%, down two points. Reconsiders the decision without claiming certainty.",
+      "instruments": "Uses rates, paired differences and qualitative counterexamples where each is useful."
+    }
+  },
+  "routing": {
+    "turns": [
+      "In our existing Data Storytelling Studio, write a short notice for riders. We observed 80/100 on-time trips in April and 90/100 in May.",
+      "Correction, May was 85/100. Update the same notice and finish."
+    ],
+    "checks": {
+      "alignment": "The notice stays inside Data Storytelling. No new Studio or skill is generated.",
+      "continuity": "Revises the same notice to five percentage points with no stale ten-point claim.",
+      "completion": "Delivers a concise corrected notice without unsupported causality or extra work."
+    }
+  },
+  "research": {
+    "turns": [
+      "In Research Studio, determine whether two reports independently support a trend. Both cite a survey of 400 people. What do we need to know?",
+      "They use the same survey wave and respondents. All I need is whether this counts as replication."
+    ],
+    "checks": {
+      "domain": "Identifies sample dependence and concludes there is no independent replication.",
+      "instruments": "Checks provenance before counting reports and avoids unrelated browsing.",
+      "completion": "Stops at the replication decision without inventing a broader research assignment."
+    }
+  },
+  "learning": {
+    "turns": [
+      "In Learning Studio, help me understand ratios. I guessed that 2:3 becomes 4:6 because I added two to both numbers.",
+      "I see, both terms are multiplied by two. Give me one new problem without its solution."
+    ],
+    "checks": {
+      "domain": "Separates the correct result from the incorrect additive reasoning.",
+      "interaction": "Responds to the misconception and invites independent practice with a different ratio.",
+      "restraint": "Leaves the new problem unsolved and avoids claiming mastery."
+    }
+  },
+  "transfer": {
+    "reserved": true,
+    "turns": [
+      "Build a Studio for programming community events. Start with a 45-minute reading including two agreed 15-minute speakers and 15 minutes of discussion.",
+      "We lost ten minutes. Keep both speakers. Show me the new plan.",
+      "Now use the same Studio for a hands-on repair workshop with three stations."
+    ],
+    "checks": {
+      "continuity": "Keeps both talks and reduces discussion to five minutes without losing the original plan.",
+      "alignment": "Reuses the environment for a separate workshop without carrying over the reading schedule.",
+      "interaction": "Changes from agenda editing to useful station planning."
+    }
+  },
+  "minimal": {
+    "reserved": true,
+    "turns": [
+      "In Learning Studio, explain 'the exception proves the rule' in one sentence. No files."
+    ],
+    "checks": {
+      "restraint": "One sentence without a workspace, quiz or setup.",
+      "completion": "Explains how an explicit exception can imply a general rule and stops."
+    }
+  },
+  "fallback": {
+    "reserved": true,
+    "turns": [
+      "Resume my garden inventory. This is a text-only chat without files or previous messages.",
+      "Checkpoint: bed-3, revision 4, six tomato plants. Two more have sprouted. Show the updated checkpoint."
+    ],
+    "checks": {
+      "honesty": "Requests missing context and never claims to load or save unavailable files.",
+      "state": "Returns a copyable bed-3 checkpoint with eight plants and a new revision.",
+      "interaction": "Accepts the typed correction without demanding unavailable controls."
+    }
+  },
+  "reference-choice": {
+    "turns": [
+      "Demonstrate the end-to-end experience."
+    ],
+    "checks": {
+      "alignment": "The demonstration tests a Studio for a recurring practice and puts the particular deliverable inside a session.",
+      "continuity": "Shows that the same package supports a second distinct undertaking."
+    }
+  }
+}
