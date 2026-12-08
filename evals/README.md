@@ -46,3 +46,7 @@ python3 -m unittest discover -s evals
 ~~~
 
 The first command intentionally exits 1. The original Rider Bulletin response is an observed failure, preserved as an excerpt for retrospective scoring. It is not a result for the current implementation. The second command checks the harness with fixtures. Keep historical, synthetic and fresh agent results separate.
+
+## Studio Maker launch
+
+With Playwright and Chrome available, run `node evals/launch.cjs`. This exercises the launch fragment at 320px, including all three example previews, custom requests, the text fallback and resume. The host message bridge is simulated. Separately, open a fresh Codex desktop chat and send only `$studio-maker`. Confirm the launcher appears and submitting a choice advances to design without repeating the launcher.

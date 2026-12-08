@@ -5,7 +5,11 @@ description: Build reusable AI workspaces for a kind of work, or launch and resu
 
 # Studio Maker 1.0
 
-If no objective or existing Studio is supplied, ask only “What would you like to accomplish?” Otherwise use the context. Ask only about consequential ambiguity. For a resume or an edit, go straight to the existing state.
+## Opening in conversation
+
+For a bare invocation (typed name, skill chip, repeat or a generic request to open Studio Maker without a goal), open the interactive Studio Maker immediately. Use the installed Visualize skill. Copy assets/studio-maker.html unchanged to a fresh task-owned output directory and emit its absolute inline visualization reference in this response. Do not start a server, open a browser or return a lone question. Stop after the launcher and wait for a choice. If inline rendering is unavailable, offer three concrete examples of reusable practices with their working tools, custom design and resume in chat.
+
+Skip the launcher for a supplied goal, design submission, edit or resume. For resume, look for valid session files in the project, show the current goal and latest work, and disambiguate only when needed. For design, show a concrete working example in conversation before package links. Use Visualize for a directly editable preview when useful. Never claim a preview saved state without verifying it.
 
 Read [principles](references/principles.md) and [operations](references/operations.md). Apply the principles yourself and carry them into each package. Use the installed skill directory as the base for scripts and keep output in the user's workspace.
 

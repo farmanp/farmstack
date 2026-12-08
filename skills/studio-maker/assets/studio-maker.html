@@ -1,0 +1,58 @@
+<section id="maker-start">
+<style>
+#maker-start,#maker-start form{display:grid;gap:var(--font-size-base)}
+#maker-start [hidden]{display:none}
+</style>
+<h2><i data-lucide="blocks" aria-hidden="true"></i> Studio Maker</h2>
+<form>
+<label class="form-label">What kind of work do you want to do again and again?
+<textarea class="form-control" rows="3" maxlength="1800" placeholder="I want to turn messy customer interviews into product decisions."></textarea></label>
+<div class="viz-row" id="maker-examples">
+<button type="button" class="btn"><i data-lucide="flask-conical" aria-hidden="true"></i> Experimentation</button>
+<button type="button" class="btn"><i data-lucide="search" aria-hidden="true"></i> Research</button>
+<button type="button" class="btn"><i data-lucide="chart-column" aria-hidden="true"></i> Data storytelling</button>
+</div>
+<div class="card" aria-live="polite"><h3>Studio preview</h3><p>Choose a starting point to explore its working tools, or describe your own practice above.</p></div>
+<div class="viz-row"><button type="submit" class="btn btn-primary">Design my Studio <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+<button type="button" class="btn btn-ghost" id="maker-resume">Resume existing work</button></div>
+<div role="status"></div>
+<label class="form-label" hidden>Paste this request into chat<textarea class="form-control" readonly rows="4"></textarea></label>
+</form>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('maker-start'),q=s=>root.querySelector(s)
+const input=q('textarea'),status=q('[role=status]'),copy=q('[readonly]'),form=q('form')
+const examples=[
+['Design experiments, test hypotheses and decide what to do with the results.','Compare outcomes against a prediction. Change an observation and revisit the linked decision.'],
+['Investigate questions and turn trustworthy sources into findings.','Trace a finding to its sources. Flag two reports that rely on the same evidence.'],
+['Turn datasets into clear, accurate stories for different audiences.','Connect a chart to a claim. Correct a value and check how the headline changes.']]
+const initial=q('p').textContent
+function render(){
+const example=examples.find(x=>x[0]===input.value)
+q('p').textContent=example?example[1]:input.value.trim()?'Your design will show what you’ll create, which tools help, and how the same Studio handles another project.':initial
+copy.parentElement.hidden=true
+status.textContent=''
+}
+function save(){
+render()
+window.openai?.setWidgetState?.({modelContent:null,privateContent:{draft:input.value}})?.catch(()=>{})
+}
+function restore(s){if(typeof s?.privateContent?.draft==='string'){input.value=s.privateContent.draft;render()}}
+restore(window.openai?.widgetState)
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState))
+root.querySelectorAll('#maker-examples button').forEach((b,i)=>b.onclick=()=>{input.value=examples[i][0];save()})
+input.oninput=save
+async function send(resume){
+const value=input.value.trim()
+if(!resume&&!value){status.textContent='Describe your work or choose a starting point.';input.focus();return}
+const prompt=resume?'Use $studio-maker to find existing Studio sessions in this workspace and help me resume one.':'Use $studio-maker to design and build a reusable Studio for this practice. Show me how it works across projects. '+value
+try{
+await window.openai.sendFollowUpMessage({prompt,title:resume?'Resume work':'Design my Studio'})
+status.textContent='Request sent.'
+}catch{copy.value=prompt;copy.parentElement.hidden=false;copy.select()}
+}
+form.onsubmit=e=>{e.preventDefault();send(false)}
+q('#maker-resume').onclick=()=>send(true)
+})()
+</script>
